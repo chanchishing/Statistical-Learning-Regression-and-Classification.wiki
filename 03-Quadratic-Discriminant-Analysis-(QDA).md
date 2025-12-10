@@ -12,3 +12,4 @@ $$
 
 Note the 1st term of the $\delta_k(x)$ involving the product of transpose the $x$ and itself ($x^T \cdot x$), which is analogous to squaring of scaler variable, the QDA $\delta_k(x)$ is a vector function in quadratic form and that is how QDA get its name.
 
+Since QDA need to calculate the $\Sigma_k$ for each k, which is a $p x p$ matrix for a $p$ features dataset.  If we have many features ($d$) and class ($k$) but limited no. of samples, QDA will easily crash (Singular Matrix Error) or overfit. 
