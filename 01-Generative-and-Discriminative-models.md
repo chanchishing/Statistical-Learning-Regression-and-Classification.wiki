@@ -35,3 +35,46 @@ $$
 && &\text{$P(Y)$: The class prior probability.} &&\\
 \end{alignat*}
 $$ 
+
+To make a prediction (classification) using a generative model, we use **Bayes' Theorem** to convert the joint probability back into a conditional probability:
+
+$$P(Y∣X)= \dfrac{P(X∣Y)P(Y)} {P(X)}$$
+
+## Generative vs Discriminative Models
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Discriminative Model</th>
+      <th>Generative Model</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Probability Modeled</strong></td>
+      <td>$P(Y \mid X)$</td>
+      <td>$P(X, Y)$ or $P(X \mid Y)P(Y)$</td>
+    </tr>
+    <tr>
+      <td><strong>Focus</strong></td>
+      <td>Learns the <strong>boundary</strong> between classes.</td>
+      <td>Learns the <strong>distribution</strong> of the data classes.</td>
+    </tr>
+    <tr>
+      <td><strong>Outliers</strong></td>
+      <td>Generally more robust against outliers.</td>
+      <td>Can be sensitive to outliers as they affect the distribution shape.</td>
+    </tr>
+    <tr>
+      <td><strong>Data Requirements</strong></td>
+      <td>Often performs better with larger datasets.</td>
+      <td>Can perform well with smaller datasets if the priors $P(Y)$ are good.</td>
+    </tr>
+    <tr>
+      <td><strong>New Data Generation</strong></td>
+      <td>Cannot generate new data instances.</td>
+      <td>Can generate new samples of $X$ by sampling from $P(X \mid Y)$.</td>
+    </tr>
+  </tbody>
+</table>
