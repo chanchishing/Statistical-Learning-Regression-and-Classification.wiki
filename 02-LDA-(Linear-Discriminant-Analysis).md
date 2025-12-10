@@ -35,6 +35,6 @@ $$
 \begin{alignat*}{4}
 && \delta_k(x) &= ln(P(X∣Y=k))+ln(P(Y=k)) &&\\
 &&  &= x^T\Sigma^{-1}\mu_k-\dfrac{1}{2}\mu_k^T\Sigma^{-1}\mu_k+ln(\pi_k) &&\text{plug in the Multivariate Gaussian Distribution PDF and $\pi_k$ as $P(Y=k)$} \\
-&&  & &&\text{and some serious algebric manipulation } \\
+&&  & &&\text{and some serious algebraic manipulations } \\
 \end{alignat*}
 $$ 
