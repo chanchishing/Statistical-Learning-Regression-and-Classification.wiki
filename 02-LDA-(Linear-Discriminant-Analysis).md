@@ -38,6 +38,8 @@ $$
 &&  & &&\text{and some serious algebraic manipulations } \\
 && & &&\text{note: A $p$-variate Multivariate Gaussian Distribution PDF is } \\
 && & &&\dfrac{1}{(2\pi)^{p/2}|\Sigma|^{1/2}} exp\left( -\dfrac{1}{2} (x-\mu_k)^T \Sigma^{-1} (x-\mu_k) \right) \\
+&&~&~&& \\
+&& \hat{y} &=  \underset{k}{argmax}~ \delta_k(x) &&\\
 \end{alignat*}
 $$
 
