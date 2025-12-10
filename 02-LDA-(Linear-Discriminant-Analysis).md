@@ -24,3 +24,5 @@ Calculate $P(Y=k∣X)$ for each $k$ using the above posterior probability, then 
 The denominator, $P(X)$, is the probability of seeing the data point $X$ regardless of the class. It is calculated as:
 
 $$P(X)= \sum_j P(X∣Y=j)P(Y=j) $$
+
+Since $P(X)$ is the same for every class $k$, it does not affect the ranking. Therefore, we can ignore it and simply maximize the numerator:
