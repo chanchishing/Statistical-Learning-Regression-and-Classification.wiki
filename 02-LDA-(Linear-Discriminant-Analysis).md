@@ -32,3 +32,10 @@ $$ \hat{y} =  \underset{k}{argmax}~P(X∣Y=k)P(Y=k) $$
 Since LDA assumes the data $X$ follows a Gaussian (Normal) Distribution, the term $P(X∣Y=k)$ is the Multivariate Gaussian Distribution PDF which is an exponential functions.  To get rid of the exponential and turn multiplications into additions, we take the natural logarithm ($ln$) of the numerator and  it is called the **Linear Discriminant Function**, denoted by $\delta_k(x)$:
 
 $$ \delta_k(x) =  ln(P(X∣Y=k))+ln(P(Y=k)) $$
+
+$$
+\begin{alignat*}{4}
+&& \delta_k(x) &= ln(P(X∣Y=k))+ln(P(Y=k)) &&\\
+&&  &= x^T\Sigma^{-1}\mu_k-\dfrac{1}{2}\mu_k^T\Sigma^{-1}\mu_k+ln(\pi_k) &&\\
+\end{alignat*}
+$$ 
