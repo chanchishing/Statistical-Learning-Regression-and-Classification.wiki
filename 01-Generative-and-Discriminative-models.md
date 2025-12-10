@@ -26,3 +26,12 @@ It models the distribution of individual classes and the underlying structure of
 Usually, generative models estimate this by factoring the joint probability using the chain rule of probability:
 
 $$P(X,Y)=P(X∣Y)P(Y)$$
+
+$$
+\begin{alignat*}{4}
+&& P(X,Y) &= P(X∣Y)P(Y) &&\\
+&& &\text{where} &&\\
+&& &\text{we have $p$ number of predictors} &&\\
+&& &\text{the $x s$ are the predictors of the responses} &&\\
+\end{alignat*}
+$$ 
