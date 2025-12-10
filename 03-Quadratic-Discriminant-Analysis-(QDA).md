@@ -1,0 +1,1 @@
+## Quadratic Discriminant Analysis (QDA) is the generalized version of LDA.
