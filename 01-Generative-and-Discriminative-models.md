@@ -78,7 +78,7 @@ $$P(Y∣X)= \dfrac{P(X∣Y)P(Y)} {P(X)}$$
     </tr>
     <tr>
       <td><strong>Example</strong></td>
-      <td>Logstic Regression models: $ln \dfrac{P(y=1|X)} {P(y=0|X)}$ </td>
+      <td>Logstic Regression models: $ln \left( \dfrac{P(y=1|X)} {P(y=0|X)} \right)$ </td>
       <td>Naive Bayes</td>
     </tr>
   </tbody>
