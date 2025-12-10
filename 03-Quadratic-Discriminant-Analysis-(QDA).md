@@ -10,4 +10,5 @@ $$
 \end{alignat*}
 $$
 
+Note the 1st term of the $\delta_k(x)$ involving the product of transpose the $x$ and itself ($x^T \cdot x$), which is analogous to squaring of scaler variable, the QDA $\delta_k(x)$ is a vector function in quadratic form and that is how QDA get its name.
 
