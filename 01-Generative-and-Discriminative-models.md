@@ -31,7 +31,7 @@ $$
 \begin{alignat*}{4}
 && P(X,Y) &= P(X∣Y)P(Y) &&\\
 && &\text{where} &&\\
-&& &\text{we have $p$ number of predictors} &&\\
-&& &\text{the $x s$ are the predictors of the responses} &&\\
+&& &\text{$P(X∣Y)$: The likelihood (how the data is generated given the class)} &&\\
+&& &\text{$P(Y)$: The class prior probability.} &&\\
 \end{alignat*}
 $$ 
