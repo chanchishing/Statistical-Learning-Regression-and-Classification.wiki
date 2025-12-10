@@ -29,12 +29,15 @@ Since $P(X)$ is the same for every class $k$, it does not affect the ranking. Th
 
 $$ \hat{y} =  \underset{k}{argmax}~P(X∣Y=k)P(Y=k) $$
 
-Since LDA assumes the data $X$ follows a Gaussian (Normal) Distribution, the term $P(X∣Y=k)$ is the Multivariate Gaussian Distribution PDF which is an exponential functions.  To get rid of the exponential and turn multiplications into additions, we take the natural logarithm ($ln$) of the numerator and  it is called the **Linear Discriminant Function**, denoted by $\delta_k(x)$:
+Since LDA assumes the data $X$ follows a Gaussian (Normal) Distribution, the term $P(X∣Y=k)$ is the Multivariate Gaussian Distribution PDF ($\dfrac{1}{(2\pi)^{p/2}|\Sigma|^{\frac{1}{2}}}$)which is an exponential functions.  To get rid of the exponential and turn multiplications into additions, we take the natural logarithm ($ln$) of the numerator and  it is called the **Linear Discriminant Function**, denoted by $\delta_k(x)$:
 
 $$
 \begin{alignat*}{4}
 && \delta_k(x) &= ln(P(X∣Y=k))+ln(P(Y=k)) &&\\
 &&  &= x^T\Sigma^{-1}\mu_k-\dfrac{1}{2}\mu_k^T\Sigma^{-1}\mu_k+ln(\pi_k) &&\text{plug in the Multivariate Gaussian Distribution PDF and $\pi_k$ as $P(Y=k)$} \\
 &&  & &&\text{and some serious algebraic manipulations } \\
+&& & &&\text{Multivariate Gaussian Distribution PDF is }\dfrac{1}{(2\pi)^{p/2}|\Sigma|^{1/2}} \\
 \end{alignat*}
-$$ 
+$$
+
+ 
