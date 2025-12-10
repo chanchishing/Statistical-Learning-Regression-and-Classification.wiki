@@ -76,5 +76,10 @@ $$P(Y∣X)= \dfrac{P(X∣Y)P(Y)} {P(X)}$$
       <td>Cannot generate new data instances.</td>
       <td>Can generate new samples of $X$ by sampling from $P(X \mid Y)$.</td>
     </tr>
+    <tr>
+      <td><strong>Example</strong></td>
+      <td>Logstic Regression models: $ln \dfrac{P(y=1|X)} {P(y=0|X)}$ </td>
+      <td>Naive Bayes</td>
+    </tr>
   </tbody>
 </table>
