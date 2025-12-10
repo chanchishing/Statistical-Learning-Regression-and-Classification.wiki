@@ -2,7 +2,7 @@
 
 Linear Discriminant Analysis (LDA) is a Generative Model.  The "Discriminant" in its name refers to the decision boundaries it creates (linear discriminants), the way it learns its parameters is not Discriminative.
 
-#### How LDA learn (the distribution)
+### How LDA learn (the distribution)
 
 LDA learns how the data is distributed for each class. It makes the following generative assumptions:
 
@@ -13,7 +13,7 @@ $$ P(X∣Y=k)∼N(\mu_k,\Sigma)$$
 
 (Note: LDA assumes different means $\mu_k$ for each class, but a shared covariance matrix $\Sigma$ across all classes.)
 
-#### How LDA Classify
+### How LDA Classify
 
 Because LDA has learnt/modeled $P(Y=k)$ and $P(X∣Y)$, it uses Bayes' Theorem to classify a new point:
 
