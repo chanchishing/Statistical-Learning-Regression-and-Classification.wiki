@@ -9,7 +9,7 @@ LDA learns how the data is distributed for each class. It makes the following ge
 - Class Priors: It estimates the probability of seeing each class, $P(Y=k)$, usually denoted as $\pi_k$
 - Class-Conditional Densities: It assumes the data $X$ for each class $k$ comes from a multivariate Gaussian distribution:
 
-$$ P(X∣Y=k)∼N(\mu_k,\Sigma)$$
+$$ P(X∣Y=k)\sim N(\mu_k,\Sigma)$$
 
 (Note: LDA assumes different means $\mu_k$ for each class, but a shared covariance matrix $\Sigma$ across all classes.)
 
