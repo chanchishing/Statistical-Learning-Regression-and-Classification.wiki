@@ -4,7 +4,7 @@ The difference between **Generative** and **Discriminative** models lies in what
 
 ## Discriminative Models
 
-A discriminative model learns the conditional probability distribution:
+A discriminative model learns the **conditional probability distribution**:
 
 $$ P(Y \mid X) $$
 
@@ -15,3 +15,8 @@ To make a prediction for a new input $x$, the model selects the class $y$ that m
 
 $$ \hat{y} =  \underset{y}{argmax}~P(y \mid x) $$
 
+## Generative Models
+
+A generative model learns the **joint probability distribution**:
+
+$$P(X,Y)$$
