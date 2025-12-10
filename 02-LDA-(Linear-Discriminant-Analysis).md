@@ -20,3 +20,7 @@ Because LDA has learnt/modeled $P(Y=k)$ and $P(X∣Y)$, it uses Bayes' Theorem t
 $$ P(Y=k∣X)=\dfrac {P(X∣Y=k)P(Y=k)} {P(X)}$$
  
 Calculate $P(Y=k∣X)$ for each $k$ using the above posterior probability, then classify the observation to class $k$ that has the largest posterior probability.
+
+The denominator, $P(X)$, is the probability of seeing the data point $X$ regardless of the class. It is calculated as:
+
+$$P(X)= \sum_j P(X∣Y=j)P(Y=j) $$
