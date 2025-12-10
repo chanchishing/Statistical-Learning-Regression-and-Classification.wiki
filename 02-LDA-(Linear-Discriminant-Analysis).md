@@ -11,7 +11,7 @@ LDA learns how the data is distributed for each class. It makes the following ge
 
 $$ P(X∣Y=k)\sim N(\mu_k,\Sigma)$$
 
-(Note: LDA assumes different means $\mu_k$ for each class, but a shared covariance matrix $\Sigma$ across all classes.)
+(Note: LDA assumes different means $\mu_k$ for each class, but a shared covariance matrix of $X$, $\Sigma$, across all classes.)
 
 ### How LDA Classify
 
