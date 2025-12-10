@@ -24,3 +24,5 @@ $$P(X,Y)$$
 It models the distribution of individual classes and the underlying structure of the data. It answers the question: "_What is the likelihood that the feature_ $X$ _and the label_ $Y$ _occur together?_"
 
 Usually, generative models estimate this by factoring the joint probability using the chain rule of probability:
+
+$$P(X,Y)=P(X∣Y)P(Y)$$
