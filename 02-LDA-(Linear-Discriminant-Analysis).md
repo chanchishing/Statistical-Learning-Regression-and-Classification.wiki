@@ -29,4 +29,6 @@ Since $P(X)$ is the same for every class $k$, it does not affect the ranking. Th
 
 $$ \hat{y} =  \underset{k}{argmax}~P(X∣Y=k)P(Y=k) $$
 
-Since LDA assumes the data $X$ follows a Gaussian (Normal) Distribution, the term $P(X∣Y=k)$ is the PDF of a multivarlet Gaussian Distribution.
+Since LDA assumes the data $X$ follows a Gaussian (Normal) Distribution, the term $P(X∣Y=k)$ is the PDF of a multivariate Gaussian Distribution that involves exponential functions.  To get rid of the exponential and turn multiplications into additions, we take the natural logarithm ($ln$) of the numerator and  it is the **Linear Discriminant Function**, denoted as $\delta_k(x)$:
+
+$$ \delta_k(x) =  ln(P(X∣Y=k))+ln(P(Y=k)) $$
