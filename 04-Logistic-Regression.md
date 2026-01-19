@@ -35,7 +35,16 @@ $$
 l(\beta)= \sum_{i=1}^{m}  \left[ y_i log(h_{\beta}(x_i)) + (1-y_i) log(1-h_\beta(x_i)) \right]
 $$
 
-There is no close-form derivative for $l(\beta)$ of logistic regression, the MLE is solved by numerical methods such as Gradient Ascent/Descent for the  optimal $\beta$.
+There is no close-form derivative for $l(\beta)$ of logistic regression, the MLE is solved by numerical methods such as Gradient Descent for the optimal $\beta$.  For computational stability and solving a "maximize" optimization algorithm of "descent" algorithm, $l(\beta)$, is write as $J(\beta)$ with some minor modification.
+
+$$
+\begin{alignat*}{4}
+&&J(\beta) &=-l(\beta) &&\\
+&&         &= - \dfrac {1}{m} \sum_{i=1}^{m}  \left[ y_i log(h_{\beta}(x_i)) + (1-y_i) log(1-h_\beta(x_i)) \right] &&\\
+\end{alignat*}
+$$
+
+
 
 ### L2 Regularization
 
