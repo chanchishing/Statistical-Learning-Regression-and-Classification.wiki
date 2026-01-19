@@ -35,3 +35,8 @@ $$
 l(\beta)= \sum_{i=1}^{m}  \left[ y_i log(h_{\beta(x_i)}) + (1-y_i) log(1-h_\beta(x_i)) \right]
 $$
 
+There is no close-form derivative for $l(\beta)$ of logistic regression, the MLE is solved by numerical methods such as Gradient Ascent/Descent for the  optimal $\beta$.
+
+### Regularization
+
+if the no. of and/or the magnitude og  $\beta$'s in a model is large, MLE may create a "perfect" decision boundary and learn the noise from the data. This leads to high variance (overfitting).  L2 Regularization solves this by adding a "penalty" to for large coefficients.
