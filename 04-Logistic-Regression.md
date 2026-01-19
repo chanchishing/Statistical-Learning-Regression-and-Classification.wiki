@@ -1,6 +1,6 @@
-### Logistic Regression
+## Logistic Regression
 
-#### MLE Model
+### MLE Model
 
 The Sigmoid function, write as $h_\beta(x)$, give us the probability that a specific observation $x$ belong to class 1:
 
