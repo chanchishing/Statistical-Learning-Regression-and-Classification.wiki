@@ -57,6 +57,6 @@ $$
 $$
 
 - $\lambda$ is the regularization hyperparameter. if $\lambda=0$, there is no penalty, it is standard Logistic Regression.  if $\lambda$ is large, the penalty is high, pushing $\beta^2$ to small values to underfit model
-- $j$ is $j=1$ to $p%, which $p$ is no. of predictors in the model excluding \$beta_0$ the intercept term. if $p$ is small (simpler model), $\sum_{j=1}^{p} \beta_j^2$ will be small
+- $j$ is $j=1$ to $p$, which $p$ is no. of predictors in the model excluding \$beta_0$ the intercept term. if $p$ is small (simpler model), $\sum_{j=1}^{p} \beta_j^2$ will be small
 
 
