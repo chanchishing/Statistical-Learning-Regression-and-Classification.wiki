@@ -37,6 +37,6 @@ $$
 
 There is no close-form derivative for $l(\beta)$ of logistic regression, the MLE is solved by numerical methods such as Gradient Ascent/Descent for the  optimal $\beta$.
 
-### Regularization
+### L2 Regularization
 
 if the no. of and/or the magnitude og  $\beta$'s in a model is large, MLE may create a "perfect" decision boundary and learn the noise from the data. This leads to high variance (overfitting).  L2 Regularization solves this by adding a "penalty" to for large coefficients.
