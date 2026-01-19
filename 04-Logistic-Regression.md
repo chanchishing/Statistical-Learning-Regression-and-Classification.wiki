@@ -1,6 +1,6 @@
 ### Logistic Regression
 
-#### Model
+#### MLE Model
 
 The Sigmoid function, write as $h_\beta(x)$, give us the probability that a specific observation $x$ belong to class 1:
 
@@ -29,5 +29,9 @@ $$
 L(\beta)= \prod_{i=1}^{m} h_\beta(x_i)^{y_i}(1 - h_\beta(x_i))^{1-y_i}
 $$
 
+Therefore the log-likelihood is
 
+$$
+l(\beta)= \sum_{i=1}^{m}  \left[ y_i log(h_{\beta(x_i)}) + (1-y_i) log(1-h_\beta(x_i)) \right]
+$$
 
