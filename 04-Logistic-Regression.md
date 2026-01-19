@@ -32,7 +32,7 @@ $$
 Therefore the log-likelihood is
 
 $$
-l(\beta)= \sum_{i=1}^{m}  \left[ y_i log(h_{\beta(x_i)}) + (1-y_i) log(1-h_\beta(x_i)) \right]
+l(\beta)= \sum_{i=1}^{m}  \left[ y_i log(h_{\beta}(x_i)) + (1-y_i) log(1-h_\beta(x_i)) \right]
 $$
 
 There is no close-form derivative for $l(\beta)$ of logistic regression, the MLE is solved by numerical methods such as Gradient Ascent/Descent for the  optimal $\beta$.
