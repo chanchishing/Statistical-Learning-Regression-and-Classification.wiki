@@ -23,7 +23,7 @@ $$
 P(y|x)=h_\beta(x)^y(1 - h_\beta(x))^{1-y}
 $$
 
-For $m$ training examples and assume independence in the dataset, the total likelihood %L% is
+For $m$ training examples and assume independence in the dataset, the total likelihood $L$ is
 
 $$
 L(\beta)= \prod_{i=1}^{m} h_\beta(x_i)^{y_i}(1 - h_\beta(x_i))^{1-y_i}
