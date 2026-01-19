@@ -11,5 +11,17 @@ $$
 Since there is only two classes {1,0}
 
 $$
-P(y=0|x;\beta)=1 - \left( \dfrac{1}{1+e^{-\beta^Tx}} \right)
+\begin{alignat*}{4}
+&& P(y=0|x;\beta) & =1 - h_\beta(x)  &&\\
+&&  & =1 - \left( \dfrac{1}{1+e^{-\beta^Tx}} \right) &&\\
+\end{alignat*}
 $$
+
+Since target $y$ is $1$ or $0$ only, it is a Benoni Distribution:
+
+$$
+P(y|x)=h_\beta(x)^y(1 - h_\beta(x))^{1-y}
+$$
+
+
+
