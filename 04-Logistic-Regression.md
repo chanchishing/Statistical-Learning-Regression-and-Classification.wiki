@@ -48,4 +48,15 @@ $$
 
 ### L2 Regularization
 
-if the no. of and/or the magnitude og  $\beta$'s in a model is large, MLE may create a "perfect" decision boundary and learn the noise from the data. This leads to high variance (overfitting).  L2 Regularization solves this by adding a "penalty" to for large coefficients.
+If the no. of and/or the magnitude of  $\beta$'s in a model is large, MLE may learn the noise from the data and create a "perfect" decision boundary. This leads to high variance (overfitting).  L2 Regularization solves this by adding a "penalty" to for large coefficients.  With L2 regularization, we add a penalty term proportional to the square of the magnitude of the coefficients. This is often called the "shrinkage penalty.  The new cost function becomes:
+
+$$
+\begin{alignat*}{4}
+&&J_{reg}(\beta) &=  J(\beta) + \frac{\lambda} {2m} \sum_{j=1}^{p} \beta_j^2 &&\\
+\end{alignat*}
+$$
+
+- $\lambda$ is the regularization hyperparameter. if $\lambda=0$, there is no penalty, it is standard Logistic Regression.  if $\lambda$ is large, the penalty is high, pushing $\beta^2$ to small values to underfit model
+- $j$ is $j=1$ to $p%, which $p$ is no. of predictors in the model excluding \$beta_0$ the intercept term. if $p$ is small (simpler model), $\sum_{j=1}^{p} \beta_j^2$ will be small
+
+
