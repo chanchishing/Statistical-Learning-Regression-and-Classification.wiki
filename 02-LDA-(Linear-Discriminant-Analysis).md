@@ -2,6 +2,8 @@
 
 Linear Discriminant Analysis (LDA) is a Generative Model.  The "Discriminant" in its name refers to the decision boundaries it creates (linear discriminants), the way it learns its parameters is not Discriminative.
 
+[note: not to confuse with Latent Dirichlet Allocation in text topic identification.  Both are Generative Model and rely on Bays Theorem]
+
 ### How LDA learn (the distribution)
 
 LDA learns how the data is distributed for each class. It makes the following generative assumptions:
