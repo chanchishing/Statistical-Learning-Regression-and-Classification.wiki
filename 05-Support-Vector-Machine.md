@@ -19,17 +19,21 @@ We define two boundary hyperplanes (the "gutters") such that the closest points 
 2. Negative Boundary: $\vec{w} \cdot \vec{x}_- + b = -1$
 
 ### Step 2: Vector Projection
-The margin $M$ is the distance between these two boundaries. We calculate this by taking the difference vector $(\vec{x}_+ - \vec{x}_-)$ and projecting it onto the unit normal vector of the hyperplane, $\hat{w} = \frac{\vec{w}}{\|\vec{w}\|}$.
+The margin $M$ is the distance between these two boundaries. We calculate this by taking the difference between $\vec{x_+} -\vec{x_-}$  and projecting it onto the unit normal vector of the hyperplane, $\hat{w} = \frac{\vec{w}}{\|\vec{w}\|}$.
 
 $$M = (\vec{x}_+ - \vec{x}_-) \cdot \frac{\vec{w}}{\|\vec{w}\|}$$
 
 ### Step 3: Algebraic Substitution
 Expanding the dot product:
+
 $$M = \frac{\vec{w} \cdot \vec{x}_+ - \vec{w} \cdot \vec{x}_-}{\|\vec{w}\|}$$
 
 Substituting the boundary equations ($\vec{w} \cdot \vec{x}_+ = 1 - b$ and $\vec{w} \cdot \vec{x}_- = -1 - b$):
 $$M = \frac{(1 - b) - (-1 - b)}{\|\vec{w}\|} = \frac{1 - b + 1 + b}{\|\vec{w}\|}$$
 $$M = \frac{2}{\|\vec{w}\|}$$
+
+*   **Canonical Constraints**: We scale the parameters $(\vec{w}, b)$ such that the functional margin of the support vectors is exactly 1. This creates the boundary equations $\vec{w} \cdot \vec{x}_+ + b = 1$ and $\vec{w} \cdot \vec{x}_- + b = -1$. This scaling is arbitrary but mathematically convenient, as it ensures no data points fall within the margin ($y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$) and results in the simplified margin width formula $M = 2/\|\vec{w}\|$.
+
 
 ## 3. The Primal Optimization Problem
 To maximize the margin $M$, we must minimize the denominator $\|\vec{w}\|$. For computational efficiency in differentiation, we formulate the **Primal Problem**:
