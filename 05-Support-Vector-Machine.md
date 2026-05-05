@@ -12,14 +12,6 @@ An SVM identifies an optimal hyperplane to separate two classes, labeled $y_i \i
 
 This module details the progression of SVMs from geometric intuition to high-dimensional non-linear classification. It emphasizes the formal mathematical derivations required for a Master’s level understanding of optimization.
 
-## 1. Geometric Foundation: The Hyperplane
-An SVM identifies an optimal hyperplane to separate two classes, labeled $y_i \in \{+1, -1\}$.
-
-*   **Hyperplane Equation**: $\vec{w} \cdot \vec{x} + b = 0$.
-*   **Weight Vector ($\vec{w}$)**: A vector perpendicular (orthogonal) to the hyperplane that defines its orientation.
-*   **Bias ($b$)**: A scalar that determines the hyperplane's offset from the origin.
-*   **Decision Function**: For any vector $\vec{x}$, the classifier predicts the label based on $f(\vec{x}) = \text{sign}(\vec{w} \cdot \vec{x} + b)$.
-
 ## 2. Derivation of the Margin Width ($M$)
 To find the "maximum margin," we must first define the width $M$ as a function of our parameters.
 
