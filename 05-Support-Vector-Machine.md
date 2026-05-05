@@ -1,3 +1,54 @@
+# Support Vector Machines (SVM): Comprehensive Mathematical Theory
+
+This documentation provides a deep dive into the geometric and algebraic foundations of Support Vector Machines, progressing from basic hyperplanes to the Dual Lagrangian and the Kernel Trick.
+
+## 1. The Geometry of the Hyperplane
+The objective of an SVM is to identify the optimal hyperplane in an $n$-dimensional feature space that separates two classes labeled $y \in \{+1, -1\}$.
+
+*   **Hyperplane Definition**: Defined by the equation $\vec{w} \cdot \vec{x} + b = 0$, where $\vec{w}$ is the weight vector (orthogonal to the plane) and $b$ is the bias (offset).
+*   **Decision Rule**: For any input vector $\vec{x}$, the classifier predicts the label based on the sign of the function $f(\vec{x}) = \text{sign}(\vec{w} \cdot \vec{x} + b)$.
+
+## 2. Margin Maximization and Constraints
+To achieve maximum separation, we define two parallel "boundary" lines that pass through the closest points of each class, known as **Support Vectors**.
+
+*   **Canonical Constraints**: We scale the parameters such that:
+    *   $\vec{w} \cdot \vec{x}_+ + b = 1$ (Positive boundary)
+    *   $\vec{w} \cdot \vec{x}_- + b = -1$ (Negative boundary)
+*   **The Margin ($M$)**: The distance between these boundaries is calculated by projecting the difference between support vectors $(\vec{x}_+ - \vec{x}_-)$ onto the unit normal $\frac{\vec{w}}{\|\vec{w}\|}$:
+    $$M = (\vec{x}_+ - \vec{x}_-) \cdot \frac{\vec{w}}{\|\vec{w}\|} = \frac{2}{\|\vec{w}\|}$$
+
+## 3. The Optimization Problem
+Maximizing the margin $M$ is mathematically equivalent to minimizing the denominator $\|\vec{w}\|$. To simplify the calculation of derivatives, we transform this into a Quadratic Programming (QP) problem:
+
+*   **Objective Function**: $\min \frac{1}{2}\|\vec{w}\|^2$
+*   **Subject to**: $y_i(\vec{w} \cdot \vec{x}_i + b) - 1 \ge 0$ for all training points $i$
+
+## 4. Lagrangian Duality and the Dual Problem
+Because this is a constrained optimization problem, we use **Lagrange Multipliers** ($\alpha_i$) to find the stationary points.
+
+### The Lagrangian Function ($L$)
+$$L = \frac{1}{2}\|\vec{w}\|^2 - \sum_{i=1}^{n} \alpha_i [y_i(\vec{w} \cdot \vec{x}_i + b) - 1]$$
+
+### Partial Derivatives
+To minimize $L$, we take partial derivatives with respect to our primary variables and set them to zero:
+*   **$\frac{\partial L}{\partial \vec{w}} = 0 \implies \vec{w} = \sum \alpha_i y_i \vec{x}_i$**: This shows the weights are a linear combination of training data.
+*   **$\frac{\partial L}{\partial b} = 0 \implies \sum \alpha_i y_i = 0$**: This ensures class balance across multipliers.
+
+### The Dual Solution
+Substituting these back into $L$ yields the **Dual Formulation**, which shifts the focus from finding $\vec{w}$ to finding the multipliers $\alpha_i$:
+$$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
+
+## 5. Non-Linear Separation and The Kernel Trick
+Linear boundaries fail for problems like **XOR**. We solve this by mapping vectors to a higher-dimensional space where they become linearly separable.
+
+*   **Transformation $T(\vec{x})$**: A mapping from low to high dimension.
+*   **The Kernel Trick**: Calculating high-dimensional dot products $T(\vec{x}_i) \cdot T(\vec{x}_j)$ is computationally expensive. Instead, we use a Kernel Function $K(\vec{x}_i, \vec{x}_j)$ that returns the same result using only the original coordinates.
+*   **Classification of Unknown Vector ($\vec{u}$)**:
+    $$f(\vec{u}) = \sum \alpha_i y_i K(\vec{x}_i, \vec{u}) + b$$
+
+> **Tutor Insight**: The beauty of the Dual Formulation is that the training data only enters the calculation as a **dot product**. This is exactly what makes the "Kernel Trick" possible—we don't need to know the coordinates in the high-dimensional space, just how "similar" points are to each other.
+
+---
 # Support Vector Machines (SVM): From Geometry to Kernels
 
 Support Vector Machines are powerful supervised learning models used for binary classification. They work by finding the "optimal" hyperplane that separates two classes with the maximum possible margin.
@@ -56,3 +107,5 @@ Linear SVMs fail when data is not linearly separable (e.g., the XOR problem).
 
 
 > **Tutor Insight**: In your upcoming Data Science coursework, you will likely encounter the **RBF (Gaussian) Kernel**. Think of it as mapping your data to an infinite-dimensional space to find a perfect split!
+
+
