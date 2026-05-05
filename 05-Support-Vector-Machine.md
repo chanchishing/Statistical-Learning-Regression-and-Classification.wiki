@@ -28,11 +28,13 @@ Expanding the dot product:
 
 $$M = \frac{\vec{w} \cdot \vec{x}_+ - \vec{w} \cdot \vec{x}_-}{\|\vec{w}\|}$$
 
-Substituting the boundary equations ($\vec{w} \cdot \vec{x}_+ = 1 - b$ and $\vec{w} \cdot \vec{x}_- = -1 - b$):
+Substituting the boundary equations ($\vec{w} \cdot \vec{x_+} = 1 - b$ and $\vec{w} \cdot \vec{x_-} = -1 - b$):
+
 $$M = \frac{(1 - b) - (-1 - b)}{\|\vec{w}\|} = \frac{1 - b + 1 + b}{\|\vec{w}\|}$$
+
 $$M = \frac{2}{\|\vec{w}\|}$$
 
-*   **Canonical Constraints**: We scale the parameters $(\vec{w}, b)$ such that the functional margin of the support vectors is exactly 1. This creates the boundary equations $\vec{w} \cdot \vec{x}_+ + b = 1$ and $\vec{w} \cdot \vec{x}_- + b = -1$. This scaling is arbitrary but mathematically convenient, as it ensures no data points fall within the margin ($y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$) and results in the simplified margin width formula $M = 2/\|\vec{w}\|$.
+*   **Canonical Constraints**: We scale the parameters $(\vec{w}, b)$ such that the functional margin of the support vectors is exactly 1. This creates the boundary equations $\vec{w} \cdot \vec{x_+} + b = 1$ and $\vec{w} \cdot \vec{x_-} + b = -1$. This scaling is arbitrary but mathematically convenient, as it ensures no data points fall within the margin ($y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$) and results in the simplified margin width formula $M = \dfrac{2} {\|\vec{w}\|}$.
 
 
 ## 3. The Primal Optimization Problem
