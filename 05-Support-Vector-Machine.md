@@ -1,3 +1,70 @@
+# Support Vector Machines (SVM): Comprehensive Theory & Derivations
+
+This module details the progression of SVMs from geometric intuition to high-dimensional non-linear classification. It emphasizes the formal mathematical derivations required for a Master’s level understanding of optimization.
+
+## 1. Geometric Foundation: The Hyperplane
+An SVM identifies an optimal hyperplane to separate two classes, labeled $y_i \in \{+1, -1\}$.
+
+*   **Hyperplane Equation**: $\vec{w} \cdot \vec{x} + b = 0$.
+*   **Weight Vector ($\vec{w}$)**: A vector perpendicular (orthogonal) to the hyperplane that defines its orientation.
+*   **Bias ($b$)**: A scalar that determines the hyperplane's offset from the origin.
+*   **Decision Function**: For any vector $\vec{x}$, the classifier predicts the label based on $f(\vec{x}) = \text{sign}(\vec{w} \cdot \vec{x} + b)$.
+
+## 2. Derivation of the Margin Width ($M$)
+To find the "maximum margin," we must first define the width $M$ as a function of our parameters.
+
+### Step 1: Support Vector Boundaries
+We define two boundary hyperplanes (the "gutters") such that the closest points (Support Vectors) satisfy:
+1. Positive Boundary: $\vec{w} \cdot \vec{x}_+ + b = 1$
+2. Negative Boundary: $\vec{w} \cdot \vec{x}_- + b = -1$
+
+### Step 2: Vector Projection
+The margin $M$ is the distance between these two boundaries. We calculate this by taking the difference vector $(\vec{x}_+ - \vec{x}_-)$ and projecting it onto the unit normal vector of the hyperplane, $\hat{w} = \frac{\vec{w}}{\|\vec{w}\|}$.
+
+$$M = (\vec{x}_+ - \vec{x}_-) \cdot \frac{\vec{w}}{\|\vec{w}\|}$$
+
+### Step 3: Algebraic Substitution
+Expanding the dot product:
+$$M = \frac{\vec{w} \cdot \vec{x}_+ - \vec{w} \cdot \vec{x}_-}{\|\vec{w}\|}$$
+
+Substituting the boundary equations ($\vec{w} \cdot \vec{x}_+ = 1 - b$ and $\vec{w} \cdot \vec{x}_- = -1 - b$):
+$$M = \frac{(1 - b) - (-1 - b)}{\|\vec{w}\|} = \frac{1 - b + 1 + b}{\|\vec{w}\|}$$
+$$M = \frac{2}{\|\vec{w}\|}$$
+
+## 3. The Primal Optimization Problem
+To maximize the margin $M$, we must minimize the denominator $\|\vec{w}\|$. For computational efficiency in differentiation, we formulate the **Primal Problem**:
+
+*   **Objective**: $\min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$
+*   **Subject to**: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i=1, \dots, n$.
+
+## 4. Derivation of the Dual Lagrangian
+We solve the constrained problem using **Lagrange Multipliers** ($\alpha_i$).
+
+### Step 1: The Lagrangian Function ($L$)
+$$L = \frac{1}{2}\|\vec{w}\|^2 - \sum_{i=1}^{n} \alpha_i [y_i(\vec{w} \cdot \vec{x}_i + b) - 1]$$
+
+### Step 2: Finding Stationary Points
+We take partial derivatives with respect to the primal variables $\vec{w}$ and $b$ and set them to zero:
+1.  $\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum \alpha_i y_i \vec{x}_i = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$
+2.  $\frac{\partial L}{\partial b} = -\sum \alpha_i y_i = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$
+
+### Step 3: Substitution into the Dual Form
+Substituting $\vec{w}$ and the fact that the $b$ term vanishes (since $\sum \alpha_i y_i = 0$), we arrive at the **Dual Problem**:
+$$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
+
+> **Tutor Insight**: Notice that the training data $\vec{x}_i$ now only appears as a **dot product**. This is the mathematical "opening" that allows us to apply the Kernel Trick.
+
+## 5. The Kernel Trick & Inference
+When data is not linearly separable, we map $\vec{x}$ to a higher dimension via $T(\vec{x})$.
+
+*   **Kernel Function**: $K(\vec{x}_i, \vec{x}_j) = T(\vec{x}_i) \cdot T(\vec{x}_j)$. This allows us to compute the dot product in high-dimensional space without explicitly calculating $T(\vec{x})$.
+*   **Classification of Unknown Vector ($\vec{u}$)**:
+    Once the optimal $\alpha_i$ are found, we classify a new, unseen vector $\vec{u}$ using:
+    $$f(\vec{u}) = \text{sign} \left( \sum_{i=1}^{n} \alpha_i y_i K(\vec{x}_i, \vec{u}) + b \right)$$
+
+> **Tutor Insight**: In the final decision function, only points with $\alpha_i > 0$ (the Support Vectors) contribute to the sum. All other training points have no influence on the classification of $\vec{u}$.
+
+---
 # Support Vector Machines (SVM): Comprehensive Mathematical Theory
 
 This documentation provides a deep dive into the geometric and algebraic foundations of Support Vector Machines, progressing from basic hyperplanes to the Dual Lagrangian and the Kernel Trick.
@@ -15,7 +82,8 @@ To achieve maximum separation, we define two parallel "boundary" lines that pass
     *   $\vec{w} \cdot \vec{x}_+ + b = 1$ (Positive boundary)
     *   $\vec{w} \cdot \vec{x}_- + b = -1$ (Negative boundary)
 *   **The Margin ($M$)**: The distance between these boundaries is calculated by projecting the difference between support vectors $(\vec{x}_+ - \vec{x}_-)$ onto the unit normal $\frac{\vec{w}}{\|\vec{w}\|}$:
-    $$M = (\vec{x}_+ - \vec{x}_-) \cdot \frac{\vec{w}}{\|\vec{w}\|} = \frac{2}{\|\vec{w}\|}$$
+
+$$M = (\vec{x}_+ - \vec{x}_-) \cdot \frac{\vec{w}}{\|\vec{w}\|} = \frac{2}{\|\vec{w}\|}$$
 
 ## 3. The Optimization Problem
 Maximizing the margin $M$ is mathematically equivalent to minimizing the denominator $\|\vec{w}\|$. To simplify the calculation of derivatives, we transform this into a Quadratic Programming (QP) problem:
