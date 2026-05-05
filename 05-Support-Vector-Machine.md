@@ -1,3 +1,5 @@
+# Support Vector Machines (SVM): Comprehensive Theory & Derivations
+
 This module details the progression of SVMs from geometric intuition to high-dimensional non-linear classification. It emphasizes the formal mathematical derivations required for a Master’s level understanding of optimization.
 
 ## 1. Geometric Foundation: The Hyperplane
@@ -7,10 +9,6 @@ An SVM identifies an optimal hyperplane to separate two classes, labeled $y_i \i
 *   **Weight Vector ($\vec{w}$)**: A vector perpendicular (orthogonal) to the hyperplane that defines its orientation. By definition, any two points $\vec{x}_1$ and $\vec{x}_2$ lying on the decision boundary satisfy $\vec{w} \cdot \vec{x}_1 + b = 0$ and $\vec{w} \cdot \vec{x}_2 + b = 0$. Subtracting these equations yields $\vec{w} \cdot (\vec{x}_1 - \vec{x}_2) = 0$; since the dot product of $\vec{w}$ and the vector lying along the plane $(\vec{x}_1 - \vec{x}_2)$ is zero, $\vec{w}$ must be orthogonal to the hyperplane.
 *   **Bias ($b$)**: A scalar that determines the hyperplane's offset from the origin.
 *   **Decision Function**: For any vector $\vec{x}$, the classifier predicts the label based on $f(\vec{x}) = \text{sign}(\vec{w} \cdot \vec{x} + b)$.
-
-# Support Vector Machines (SVM): Comprehensive Theory & Derivations
-
-This module details the progression of SVMs from geometric intuition to high-dimensional non-linear classification. It emphasizes the formal mathematical derivations required for a Master’s level understanding of optimization.
 
 ## 2. Derivation of the Margin Width ($M$)
 To find the "maximum margin," we must first define the width $M$ as a function of our parameters.
