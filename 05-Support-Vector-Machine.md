@@ -43,14 +43,10 @@ To maximize the margin $M = \dfrac{2} {\|\vec{w}\|}$, we must minimize the denom
 ### The Objective Function
 *   **Objective**: $\min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$
 *   **Mathematical Intuition**: The function $\frac{1}{2}\|\vec{w}\|^2$ is quadratic, meaning it forms a convex "parabolic bowl" in high-dimensional space. This structure ensures that any local minimum found by the optimizer is the unique **global minimum**.
-*   **Subject to**: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i=1, \dots, n$.
+*   **Subject to constraint**: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i=1, \dots, n$.
 
-### Key Parameters in Optimization
-*   **Class Labels ($y_i \in \{+1, -1\}$)**: These are used as numeric multipliers to create a single unified constraint equation. For the negative class, the $-1$ label "flips" the inequality so that all points must satisfy a value $\ge 1$.
-*   **Lagrange Multipliers ($\alpha_i$)**: Unlike hyperparameters (which are set before training), **$\alpha_i$ is a learned parameter**. It represents the "weight" or "pressure" each data point exerts on the decision boundary.
-    *   **$\alpha_i = 0$**: The point is "safe" and correctly classified outside the margin. It has no influence on the final hyperplane.
-    *   **$\alpha_i > 0$**: The point is a **Support Vector**. These points lie exactly on the "fence" (the margin boundary) and are the only observations used to calculate the final weights $\vec{w}$.
-
+*   **Class Label Definition ($y_i$)**: The target variable $y_i$ is a binary label assigned as either $+1$ or $-1$. Using these specific numeric values allows the two boundary constraints to be mathematically condensed into a single inequality: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$. For the positive class ($y_i = +1$), the expression remains unchanged; for the negative class ($y_i = -1$), multiplying by the negative label flips the inequality, ensuring both classes satisfy the same objective requirement.
+*   **Scope of Constraints**: The condition $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ must hold for all $i = 1, \dots, n$, where $n$ represents the total number of data points in the training dataset. This ensures that every training observation is correctly classified outside the margin boundaries.
 
 ## 4. Derivation of the Dual Lagrangian
 The **Lagrange Multiplier Method** is a strategy for finding the local maxima and minima of a function subject to equality or inequality constraints. It allows us to merge our objective and our rules into a single "Super-Equation."
@@ -60,11 +56,10 @@ We define the Lagrangian by subtracting the constraints (weighted by $\alpha_i$)
 
 $$L(\vec{w}, b, \alpha) = \underbrace{\frac{1}{2}\|\vec{w}\|^2}_{\text{Objective (Goal)}} - \sum_{i=1}^{n} \alpha_i \underbrace{[y_i(\vec{w} \cdot \vec{x}_i + b) - 1]}_{\text{Constraint (Rules)}}$$
 
-*   **Complementary Slackness**: This condition dictates that the product of the multiplier and the constraint must be zero ($\alpha_i [g(x_i)] = 0$). This is why only points on the boundary (where the constraint equals zero) can have a non-zero $\alpha_i$.
 *   **Lagrange Multipliers ($\alpha_i$)**: Unlike hyperparameters (which are set before training), **$\alpha_i$ is a learned parameter**. It represents the "weight" or "pressure" each data point exerts on the decision boundary.
     *   **$\alpha_i = 0$**: The point is "safe" and correctly classified outside the margin. It has no influence on the final hyperplane.
     *   **$\alpha_i > 0$**: The point is a **Support Vector**. These points lie exactly on the "fence" (the margin boundary) and are the only observations used to calculate the final weights $\vec{w}$.
-
+*   **Complementary Slackness**: This condition dictates that the product of the multiplier and the constraint must be zero ($\alpha_i [g(x_i)] = 0$). This is why only points on the boundary (where the constraint equals zero) can have a non-zero $\alpha_i$.
 
 
 ### Step 2: Finding Stationary Points
