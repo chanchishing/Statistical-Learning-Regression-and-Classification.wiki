@@ -49,6 +49,39 @@ To maximize the margin $M = \dfrac{2} {\|\vec{w}\|}$, we must minimize the denom
 *   **Scope of Constraints**: The condition $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ must hold for all $i = 1, \dots, n$, where $n$ represents the total number of data points in the training dataset. This ensures that every training observation is correctly classified outside the margin boundaries.
 
 ## 4. Derivation of the Dual Lagrangian
+The **Lagrange Multiplier Method** is a strategy for solving optimization problems subject to constraints by merging the objective and the rules into a single "Super-Equation."
+
+### Step 1: Constructing the Lagrangian ($L$)
+We define the Lagrangian by subtracting the constraints (weighted by $\alpha_i$) from our objective:
+
+$$L(\vec{w}, b, \alpha) = \underbrace{\frac{1}{2}\|\vec{w}\|^2}_{\text{Objective (Goal)}} - \sum_{i=1}^{n} \alpha_i \underbrace{[y_i(\vec{w} \cdot \vec{x}_i + b) - 1]}_{\text{Constraint (Rules)}}$$
+
+### Step 2: Finding Stationary Points
+To minimize $L$ with respect to the primal variables $\vec{w}$ and $b$, we set their partial derivatives to zero:
+
+1.  **Partial w.r.t. $\vec{w}$**: $\frac{\partial L}{\partial \vec{w}} = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$
+2.  **Partial w.r.t. $b$**: $\frac{\partial L}{\partial b} = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$
+
+### Step 3: Substitution and the Double Summation
+When we substitute $\vec{w} = \sum \alpha_i y_i \vec{x}_i$ back into the term $\frac{1}{2}\|\vec{w}\|^2$, we are effectively calculating the dot product of the sum with itself:
+
+$$\|\vec{w}\|^2 = \vec{w} \cdot \vec{w} = \left( \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i \right) \cdot \left( \sum_{j=1}^{n} \alpha_j y_j \vec{x}_j \right)$$
+
+#### Why the index $j$ appears:
+*   **Vector Expansion**: Squaring a summation requires multiplying every term in the first sum by every term in the second sum. 
+*   **Unique Counters**: If we used only index $i$, the math would imply we only multiply $i_1$ by $i_1$, $i_2$ by $i_2$, etc. By introducing index $j$, we mathematically account for the interaction (dot product) between **every possible pair** of data points in the set.
+*   **The Resulting Dual Form**:
+    $$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i=1}^{n} \sum_{j=1}^{n} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
+
+### Step 4: The Vanishing Bias
+Because we found in Step 2 that $\sum \alpha_i y_i = 0$, the term involving the bias $b$ disappears entirely during substitution:
+$$-b \sum_{i=1}^{n} \alpha_i y_i = -b(0) = 0$$
+
+> **Tutor Insight**: The appearance of the double sum is the most critical moment in the derivation. It transforms the problem from a search for a hyperplane in coordinate space to a search for **similarities** (dot products) between points. This is what makes the **Kernel Trick** possible in the next stage of the model.
+
+
+
+## 4. Derivation of the Dual Lagrangian
 The **Lagrange Multiplier Method** is a strategy for finding the local maxima and minima of a function subject to equality or inequality constraints. It allows us to merge our objective and our rules into a single "Super-Equation."
 
 ### Step 1: The Lagrangian Function ($L$)
