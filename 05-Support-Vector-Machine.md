@@ -40,20 +40,29 @@ $$M = \frac{2}{\|\vec{w}\|}$$
 
 
 ## 3. The Primal Optimization Problem
-To maximize the margin $M = \dfrac{2} {\|\vec{w}\|}$, we must minimize the denominator $\|\vec{w}\|$. For mathematical convenience, we transform this into a **Quadratic Optimization** problem.
 
-AAA
+### Step 1:The Objective Function
 
-### The Objective Function
-*   **Objective**: 
+* Original Goal: To maximize the margin $M = \dfrac{2} {\|\vec{w}\|}$
+* Problem Transformation: In optimization, maximizing a fraction is equivalent to minimizing the denominator. To make the function easier to differentiate, we minimize the square of the norm (which is same as minimizing the norm as norm is always postive), transform the problem into a **Quadratic Optimization** problem.
+*   **The Primal Objective**: 
 
 $$ \min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$$
 *   **Mathematical Intuition**: The function $\frac{1}{2}\|\vec{w}\|^2$ is quadratic, meaning it forms a convex "parabolic bowl" in high-dimensional space. This structure ensures that any 
 local minimum found by the optimizer is the unique **global minimum**.
-*   **Calculus Trick**: We just need to minimize the square of the norm, however, the $\frac{1}{2}$ is added simply to cancel out the exponents during differentiation to make derivatives cleaner.
-*   **Subject to constraint**: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i=1, \dots, n$.
+*   **Calculus Trick**: Originally, we just need to minimize the norm but minimizing the square of the norm multiple by $\frac{1}{2}$ simply cancel out the exponents during differentiation to make derivatives cleaner.
 
-*   **Class Label Definition ($y_i$)**: The target variable $y_i$ is a binary label assigned as either $+1$ or $-1$. Using these specific numeric values allows the two boundary constraints to be mathematically condensed into a single inequality: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$. For the positive class ($y_i = +1$), the expression remains unchanged; for the negative class ($y_i = -1$), multiplying by the negative label flips the inequality, ensuring both classes satisfy the same objective requirement.
+AAA
+
+### Step 2: Incorporating Constraint
+
+We must minimize the weights while ensuring that every data point $i$ is correctly classified outside the "gutter" (the Margin)
+
+*   **The Constraint (rule)**: 
+
+$$y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i=1, \dots, n$$.
+
+*   **Class Label Definition ($y_i$)**: The target variable $y_i$ in the constraint is a binary label assigned as either $+1$ or $-1$. Using these specific numeric values allows the two boundary constraints to be mathematically condensed into a single inequality: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$. For the positive class ($y_i = +1$), the expression remains unchanged; for the negative class ($y_i = -1$), multiplying by the negative label flips the inequality, ensuring both classes satisfy the same objective requirement.
 *   **Scope of Constraints**: The condition $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ must hold for all $i = 1, \dots, n$, where $n$ represents the total number of data points in the training dataset. This ensures that every training observation is correctly classified outside the margin boundaries.
 
 ## 4. Derivation of the Dual Lagrangian
