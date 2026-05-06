@@ -52,8 +52,6 @@ $$ \min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$$
 local minimum found by the optimizer is the unique **global minimum**.
 *   **Calculus Trick**: Originally, we just need to minimize the norm but minimizing the square of the norm multiple by $\frac{1}{2}$ simply cancel out the exponents during differentiation to make derivatives cleaner.
 
-AAA
-
 ### Step 2: Incorporating Constraint
 
 We must minimize the weights while ensuring that every data point $i$ is correctly classified outside the "gutter" (the Margin)
@@ -64,6 +62,8 @@ $$y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1 \text{  for all $i=1, \dots, n$}$$
 
 *   **Class Label Definition ($y_i$)**: The target variable $y_i$ in the constraint is a binary label assigned as either $+1$ or $-1$. Using these specific numeric values allows the two boundary constraints to be mathematically condensed into a single inequality: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$. For the positive class ($y_i = +1$), the expression remains unchanged; for the negative class ($y_i = -1$), multiplying by the negative label flips the inequality, ensuring both classes satisfy the same objective requirement.
 *   **Scope of Constraints**: The condition $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ must hold for all $i = 1, \dots, n$, where $n$ represents the total number of data points in the training dataset. This ensures that every training observation is correctly classified outside the margin boundaries.
+
+AAA
 
 ## 4. Derivation of the Dual Lagrangian
 The **Lagrange Multiplier Method** is a strategy for solving optimization problems subject to constraints by merging the objective and the rules into a single "Super-Equation."
