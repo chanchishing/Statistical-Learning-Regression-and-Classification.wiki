@@ -66,7 +66,7 @@ $$y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1 \text{  for all $i=1, \dots, n$}$$
 AAA
 
 ## 4. Derivation of the Dual Lagrangian
-The **Lagrange Multiplier Method** is a strategy for solving optimization problems subject to constraints by merging the objective and the rules into a single "Super-Equation."
+The **Lagrange Multiplier Method** is a strategy for solving optimization problems subject to constraints by merging the Objective and the Constraint (rule) into a single "Super-Equation."
 
 ### Step 1: Constructing the Lagrangian ($L$)
 We define the Lagrangian by subtracting the constraints (weighted by $\alpha_i$) from our objective:
@@ -76,8 +76,19 @@ $$L(\vec{w}, b, \alpha) = \underbrace{\frac{1}{2}\|\vec{w}\|^2}_{\text{Objective
 ### Step 2: Finding Stationary Points
 To minimize $L$ with respect to the primal variables $\vec{w}$ and $b$, we set their partial derivatives to zero:
 
-1.  **Partial w.r.t. $\vec{w}$**: $\frac{\partial L}{\partial \vec{w}} = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$
-2.  **Partial w.r.t. $b$**: $\frac{\partial L}{\partial b} = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$
+1.  **$L$ partial derivative w.r.t. $\vec{w}$**: 
+
+$\frac{\partial L}{\partial \vec{w}} = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$
+
+$$\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$$
+
+
+2.  **$L$ partial derivative w.r.t. 
+
+$b$**: $\frac{\partial L}{\partial b} = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$
+
+$$\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$$
+
 
 ### Step 3: Substitution and the Double Summation
 When we substitute $\vec{w} = \sum \alpha_i y_i \vec{x}_i$ back into the term $\frac{1}{2}\|\vec{w}\|^2$, we are effectively calculating the dot product of the sum with itself:
