@@ -86,7 +86,14 @@ $$\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum_{i=1}^{n} \alpha_i y_i \v
 $$\frac{\partial L}{\partial b} = -\sum_{i=1}^{n} \alpha_i y_i = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$$
 
 
-### Step 3: Substitution and the Double Summation
+### Step 3: Substitution into the Dual Form
+
+Substituting the expression for $\vec{w}$ and the identity $\sum \alpha_i y_i = 0$ back into the Lagrangian we will have:
+
+$$L(\alpha) = \sum_{i=1}^{n} \alpha_i + \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j) - \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j) - b \underbrace{\sum \alpha_i y_i}_{0}$$
+
+
+***Note***:
 When we substitute $\vec{w} = \sum \alpha_i y_i \vec{x}_i$ back into the term $\frac{1}{2}\|\vec{w}\|^2$, we are effectively calculating the dot product of the sum with itself:
 
 $$\|\vec{w}\|^2 = \vec{w} \cdot \vec{w} = \left( \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i \right) \cdot \left( \sum_{j=1}^{n} \alpha_j y_j \vec{x}_j \right)$$
