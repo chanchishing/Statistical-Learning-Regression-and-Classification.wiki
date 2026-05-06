@@ -50,7 +50,7 @@ AAA
 $$ \min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$$
 *   **Mathematical Intuition**: The function $\frac{1}{2}\|\vec{w}\|^2$ is quadratic, meaning it forms a convex "parabolic bowl" in high-dimensional space. This structure ensures that any 
 local minimum found by the optimizer is the unique **global minimum**.
-*   **Calculus Trick**: We minimize the square of the norm, the $frac{1}{2}$ is added simply to cancel out the exponents during differentiation to make derivatives cleaner.
+*   **Calculus Trick**: We just need to minimize the square of the norm, however, the $\frac{1}{2}$ is added simply to cancel out the exponents during differentiation to make derivatives cleaner.
 *   **Subject to constraint**: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i=1, \dots, n$.
 
 *   **Class Label Definition ($y_i$)**: The target variable $y_i$ is a binary label assigned as either $+1$ or $-1$. Using these specific numeric values allows the two boundary constraints to be mathematically condensed into a single inequality: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$. For the positive class ($y_i = +1$), the expression remains unchanged; for the negative class ($y_i = -1$), multiplying by the negative label flips the inequality, ensuring both classes satisfy the same objective requirement.
