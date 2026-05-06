@@ -78,14 +78,10 @@ To minimize $L$ with respect to the primal variables $\vec{w}$ and $b$, we set t
 
 1.  **$L$ partial derivative w.r.t. $\vec{w}$**: 
 
-$\frac{\partial L}{\partial \vec{w}} = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$
-
 $$\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$$
 
 
 2.  **$L$ partial derivative w.r.t. $b$**: 
-
-$\frac{\partial L}{\partial b} = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$
 
 $$\frac{\partial L}{\partial b} = -\sum_{i=1}^{n} \alpha_i y_i = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$$
 
