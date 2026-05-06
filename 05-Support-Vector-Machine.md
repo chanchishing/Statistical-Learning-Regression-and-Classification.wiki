@@ -38,6 +38,21 @@ $$M = \frac{2}{\|\vec{w}\|}$$
 
 
 ## 3. The Primal Optimization Problem
+To maximize the margin $M = 2/\|\vec{w}\|$, we must minimize the denominator $\|\vec{w}\|$. For mathematical convenience, we transform this into a **Quadratic Optimization** problem.
+
+### The Objective Function
+*   **Objective**: $\min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$
+*   **Mathematical Intuition**: The function $\frac{1}{2}\|\vec{w}\|^2$ is quadratic, meaning it forms a convex "parabolic bowl" in high-dimensional space. This structure ensures that any local minimum found by the optimizer is the unique **global minimum**.
+*   **Subject to**: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i=1, \dots, n$.
+
+### Key Parameters in Optimization
+*   **Class Labels ($y_i \in \{+1, -1\}$)**: These are used as numeric multipliers to create a single unified constraint equation. For the negative class, the $-1$ label "flips" the inequality so that all points must satisfy a value $\ge 1$.
+*   **Lagrange Multipliers ($\alpha_i$)**: Unlike hyperparameters (which are set before training), **$\alpha_i$ is a learned parameter**. It represents the "weight" or "pressure" each data point exerts on the decision boundary.
+    *   **$\alpha_i = 0$**: The point is "safe" and correctly classified outside the margin. It has no influence on the final hyperplane.
+    *   **$\alpha_i > 0$**: The point is a **Support Vector**. These points lie exactly on the "fence" (the margin boundary) and are the only observations used to calculate the final weights $\vec{w}$.
+
+
+## 3. The Primal Optimization Problem
 To maximize the margin $M$, we must minimize the denominator $\|\vec{w}\|$. For computational efficiency in differentiation, we formulate the **Primal Problem**:
 
 *   **Objective**: $\min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$
