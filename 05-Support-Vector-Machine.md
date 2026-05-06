@@ -38,7 +38,7 @@ $$M = \frac{2}{\|\vec{w}\|}$$
 
 
 ## 3. The Primal Optimization Problem
-To maximize the margin $M = 2/\|\vec{w}\|$, we must minimize the denominator $\|\vec{w}\|$. For mathematical convenience, we transform this into a **Quadratic Optimization** problem.
+To maximize the margin $M = \dfrac{2} {\|\vec{w}\|}$, we must minimize the denominator $\|\vec{w}\|$. For mathematical convenience, we transform this into a **Quadratic Optimization** problem.
 
 ### The Objective Function
 *   **Objective**: $\min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$
@@ -50,6 +50,44 @@ To maximize the margin $M = 2/\|\vec{w}\|$, we must minimize the denominator $\|
 *   **Lagrange Multipliers ($\alpha_i$)**: Unlike hyperparameters (which are set before training), **$\alpha_i$ is a learned parameter**. It represents the "weight" or "pressure" each data point exerts on the decision boundary.
     *   **$\alpha_i = 0$**: The point is "safe" and correctly classified outside the margin. It has no influence on the final hyperplane.
     *   **$\alpha_i > 0$**: The point is a **Support Vector**. These points lie exactly on the "fence" (the margin boundary) and are the only observations used to calculate the final weights $\vec{w}$.
+
+
+## 4. Derivation of the Dual Lagrangian
+The **Lagrange Multiplier Method** is a strategy for finding the local maxima and minima of a function subject to equality or inequality constraints. It allows us to merge our objective and our rules into a single "Super-Equation."
+
+### Step 1: The Lagrangian Function ($L$)
+We define the Lagrangian by subtracting the constraints (weighted by $\alpha_i$) from our objective:
+
+$$L(\vec{w}, b, \alpha) = \underbrace{\frac{1}{2}\|\vec{w}\|^2}_{\text{Objective (Goal)}} - \sum_{i=1}^{n} \alpha_i \underbrace{[y_i(\vec{w} \cdot \vec{x}_i + b) - 1]}_{\text{Constraint (Rules)}}$$
+
+*   **Complementary Slackness**: This condition dictates that the product of the multiplier and the constraint must be zero ($\alpha_i [g(x_i)] = 0$). This is why only points on the boundary (where the constraint equals zero) can have a non-zero $\alpha_i$.
+*   **Lagrange Multipliers ($\alpha_i$)**: Unlike hyperparameters (which are set before training), **$\alpha_i$ is a learned parameter**. It represents the "weight" or "pressure" each data point exerts on the decision boundary.
+    *   **$\alpha_i = 0$**: The point is "safe" and correctly classified outside the margin. It has no influence on the final hyperplane.
+    *   **$\alpha_i > 0$**: The point is a **Support Vector**. These points lie exactly on the "fence" (the margin boundary) and are the only observations used to calculate the final weights $\vec{w}$.
+
+
+
+### Step 2: Finding Stationary Points
+To minimize $L$ with respect to the primal variables $\vec{w}$ and $b$, we take partial derivatives and set them to zero:
+
+1.  **With respect to $\vec{w}$**: 
+    $$\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$$
+    *(Insight: The optimal weights are simply a linear combination of the support vectors.)*
+
+2.  **With respect to $b$**:
+    $$\frac{\partial L}{\partial b} = -\sum_{i=1}^{n} \alpha_i y_i = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$$
+    *(Insight: The sum of the weighted labels must be zero for the solution to be stable.)*
+
+### Step 3: Substitution and the "Vanishing" Bias
+Substituting the expression for $\vec{w}$ and the identity $\sum \alpha_i y_i = 0$ back into the Lagrangian:
+
+$$L(\alpha) = \sum_{i=1}^{n} \alpha_i + \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j) - \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j) - b \underbrace{\sum \alpha_i y_i}_{0}$$
+
+Since the $b$ term is multiplied by zero, it vanishes. Combining the quadratic terms ($\frac{1}{2} - 1 = -\frac{1}{2}$), we arrive at the **Dual Problem**:
+
+$$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
+
+> **Tutor Insight**: The Dual form is often preferred because the data $\vec{x}$ only appears as a **dot product**. This is the mathematical "gateway" that allows the use of Kernels to handle non-linear data.
 
 
 ## 3. The Primal Optimization Problem
