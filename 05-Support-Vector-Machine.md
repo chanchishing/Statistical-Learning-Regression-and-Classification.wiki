@@ -92,21 +92,21 @@ Substituting the expression for $\vec{w}$ and the identity $\sum \alpha_i y_i = 
 
 $$L(\alpha) = \sum_{i=1}^{n} \alpha_i + \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j) - \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j) - b \underbrace{\sum \alpha_i y_i}_{0}$$
 
+*   **The Resulting Dual Form**:
 
-***Note***:
+As we found in Step 2 that $\sum \alpha_i y_i = 0$, the term involving the bias $b$ disappears entirely during substitution:
+$$-b \sum_{i=1}^{n} \alpha_i y_i = -b(0) = 0$$
+    
+$$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i=1}^{n} \sum_{j=1}^{n} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
+
+#### Why the index $j$ appears:
+
 When we substitute $\vec{w} = \sum \alpha_i y_i \vec{x}_i$ back into the term $\frac{1}{2}\|\vec{w}\|^2$, we are effectively calculating the dot product of the sum with itself:
 
 $$\|\vec{w}\|^2 = \vec{w} \cdot \vec{w} = \left( \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i \right) \cdot \left( \sum_{j=1}^{n} \alpha_j y_j \vec{x}_j \right)$$
 
-#### Why the index $j$ appears:
 *   **Vector Expansion**: Squaring a summation requires multiplying every term in the first sum by every term in the second sum. 
 *   **Unique Counters**: If we used only index $i$, the math would imply we only multiply $i_1$ by $i_1$, $i_2$ by $i_2$, etc. By introducing index $j$, we mathematically account for the interaction (dot product) between **every possible pair** of data points in the set.
-*   **The Resulting Dual Form**:
-    $$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i=1}^{n} \sum_{j=1}^{n} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
-
-### Step 4: The Vanishing Bias
-Because we found in Step 2 that $\sum \alpha_i y_i = 0$, the term involving the bias $b$ disappears entirely during substitution:
-$$-b \sum_{i=1}^{n} \alpha_i y_i = -b(0) = 0$$
 
 > **Tutor Insight**: The appearance of the double sum is the most critical moment in the derivation. It transforms the problem from a search for a hyperplane in coordinate space to a search for **similarities** (dot products) between points. This is what makes the **Kernel Trick** possible in the next stage of the model.
 
