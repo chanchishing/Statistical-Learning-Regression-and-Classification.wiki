@@ -66,12 +66,16 @@ $$L(\vec{w}, b, \alpha) = \underbrace{\frac{1}{2}\|\vec{w}\|^2}_{\text{Objective
 To minimize $L$ with respect to the primal variables $\vec{w}$ and $b$, we take partial derivatives and set them to zero:
 
 1.  **With respect to $\vec{w}$**: 
-    $$\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$$
-    *(Insight: The optimal weights are simply a linear combination of the support vectors.)*
+
+$$\frac{\partial L}{\partial \vec{w}} = \vec{w} - \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i = 0 \implies \vec{w} = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$$
+
+*(Insight: The optimal weights are simply a linear combination of the support vectors.)*
 
 2.  **With respect to $b$**:
-    $$\frac{\partial L}{\partial b} = -\sum_{i=1}^{n} \alpha_i y_i = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$$
-    *(Insight: The sum of the weighted labels must be zero for the solution to be stable.)*
+    
+$$\frac{\partial L}{\partial b} = -\sum_{i=1}^{n} \alpha_i y_i = 0 \implies \sum_{i=1}^{n} \alpha_i y_i = 0$$
+    
+*(Insight: The sum of the weighted labels must be zero for the solution to be stable.)*
 
 ### Step 3: Substitution and the "Vanishing" Bias
 Substituting the expression for $\vec{w}$ and the identity $\sum \alpha_i y_i = 0$ back into the Lagrangian:
