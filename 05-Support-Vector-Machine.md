@@ -63,10 +63,20 @@ $$y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1 \text{  for all $i=1, \dots, n$}$$
 *   **Class Label Definition ($y_i$)**: The target variable $y_i$ in the constraint is a binary label assigned as either $+1$ or $-1$. Using these specific numeric values allows the two boundary constraints to be mathematically condensed into a single inequality: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$. For the positive class ($y_i = +1$), the expression remains unchanged; for the negative class ($y_i = -1$), multiplying by the negative label flips the inequality, ensuring both classes satisfy the same objective requirement.
 *   **Scope of Constraints**: The condition $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ must hold for all $i = 1, \dots, n$, where $n$ represents the total number of data points in the training dataset. This ensures that every training observation is correctly classified outside the margin boundaries.
 
-AAA
-
 ## 4. Derivation of the Dual Lagrangian
 The **Lagrange Multiplier Method** is a strategy for solving optimization problems subject to constraints by merging the Objective and the Constraint (rule) into a single "Super-Equation."
+
+***Intuition: The Lagrangian Tug-of-War***
+
+In order to maximize the margin ($M$), we must minimize the weight vector ($\vec{w}$) as much as possible. However, if we only focus on minimizing $\vec{w}$, we risk violating the fundamental SVM rule: no data points are allowed inside the margin. If a point "encroaches" on the margin, the constraint $[y_i(\vec{w} \cdot \vec{x}_i + b) - 1]$ becomes negative.
+
+To balance these two conflicting goals, we use the Lagrangian function ($L$). We search for a Saddle Point where we minimize $L$ with respect to the Primal variables ($\vec{w}, b$) to find the simplest hyperplane, while simultaneously maximizing $L$ with respect to the Dual variables ($\alpha_i$) to ensure the constraints are strictly enforced.
+
+For "Safe" points: Points located far away from the margin easily satisfy the constraint. For these points, the optimization finds that they are irrelevant to the boundary and sets the learned $\alpha_i$ to exactly zero.
+
+For "Boundary" points: Points that lie exactly on the edge are our Support Vectors. For these points, the constraint is exactly zero, and the learned $\alpha_i$ is non-zero (positive). These $\alpha_i$ values represent the "pressure" these specific points exert to hold the margin in place.
+
+
 
 ### Step 1: Constructing the Lagrangian ($L$)
 We define the Lagrangian by subtracting the constraints (weighted by $\alpha_i$) from our objective:
@@ -110,6 +120,8 @@ $$\|\vec{w}\|^2 = \vec{w} \cdot \vec{w} = \left( \sum_{i=1}^{n} \alpha_i y_i \ve
 
 > **Tutor Insight**: The appearance of the double sum is the most critical moment in the derivation. It transforms the problem from a search for a hyperplane in coordinate space to a search for **similarities** (dot products) between points. This is what makes the **Kernel Trick** possible in the next stage of the model.
 
+AAA
+
 ## 5. The Kernel Trick & Inference
 When data is not linearly separable, we map $\vec{x}$ to a higher dimension via $T(\vec{x})$.
 
@@ -121,46 +133,6 @@ When data is not linearly separable, we map $\vec{x}$ to a higher dimension via 
 > **Tutor Insight**: In the final decision function, only points with $\alpha_i > 0$ (the Support Vectors) contribute to the sum. All other training points have no influence on the classification of $\vec{u}$.
 
 ---
-# Support Vector Machines (SVM): Comprehensive Mathematical Theory
-
-This documentation provides a deep dive into the geometric and algebraic foundations of Support Vector Machines, progressing from basic hyperplanes to the Dual Lagrangian and the Kernel Trick.
-
-## 1. The Geometry of the Hyperplane
-The objective of an SVM is to identify the optimal hyperplane in an $n$-dimensional feature space that separates two classes labeled $y \in \{+1, -1\}$.
-
-*   **Hyperplane Definition**: Defined by the equation $\vec{w} \cdot \vec{x} + b = 0$, where $\vec{w}$ is the weight vector (orthogonal to the plane) and $b$ is the bias (offset).
-*   **Decision Rule**: For any input vector $\vec{x}$, the classifier predicts the label based on the sign of the function $f(\vec{x}) = \text{sign}(\vec{w} \cdot \vec{x} + b)$.
-
-## 2. Margin Maximization and Constraints
-To achieve maximum separation, we define two parallel "boundary" lines that pass through the closest points of each class, known as **Support Vectors**.
-
-*   **Canonical Constraints**: We scale the parameters such that:
-    *   $\vec{w} \cdot \vec{x}_+ + b = 1$ (Positive boundary)
-    *   $\vec{w} \cdot \vec{x}_- + b = -1$ (Negative boundary)
-*   **The Margin ($M$)**: The distance between these boundaries is calculated by projecting the difference between support vectors $(\vec{x}_+ - \vec{x}_-)$ onto the unit normal $\frac{\vec{w}}{\|\vec{w}\|}$:
-
-$$M = (\vec{x}_+ - \vec{x}_-) \cdot \frac{\vec{w}}{\|\vec{w}\|} = \frac{2}{\|\vec{w}\|}$$
-
-## 3. The Optimization Problem
-Maximizing the margin $M$ is mathematically equivalent to minimizing the denominator $\|\vec{w}\|$. To simplify the calculation of derivatives, we transform this into a Quadratic Programming (QP) problem:
-
-*   **Objective Function**: $\min \frac{1}{2}\|\vec{w}\|^2$, as it is equivalent to Maximizing $M=dfrac{2}{|\vec{w}|}$
-*   **Subject to**: $y_i(\vec{w} \cdot \vec{x}_i + b) - 1 \ge 0$ for all training points $i$
-
-## 4. Lagrangian Duality and the Dual Problem
-Because this is a constrained optimization problem, we use **Lagrange Multipliers** ($\alpha_i$) to find the stationary points.
-
-### The Lagrangian Function ($L$)
-$$L = \frac{1}{2}\|\vec{w}\|^2 - \sum_{i=1}^{n} \alpha_i [y_i(\vec{w} \cdot \vec{x}_i + b) - 1]$$
-
-### Partial Derivatives
-To minimize $L$, we take partial derivatives with respect to our primary variables and set them to zero:
-*   **$\frac{\partial L}{\partial \vec{w}} = 0 \implies \vec{w} = \sum \alpha_i y_i \vec{x}_i$**: This shows the weights are a linear combination of training data.
-*   **$\frac{\partial L}{\partial b} = 0 \implies \sum \alpha_i y_i = 0$**: This ensures class balance across multipliers.
-
-### The Dual Solution
-Substituting these back into $L$ yields the **Dual Formulation**, which shifts the focus from finding $\vec{w}$ to finding the multipliers $\alpha_i$:
-$$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
 
 ## 5. Non-Linear Separation and The Kernel Trick
 Linear boundaries fail for problems like **XOR**. We solve this by mapping vectors to a higher-dimensional space where they become linearly separable.
@@ -173,52 +145,6 @@ Linear boundaries fail for problems like **XOR**. We solve this by mapping vecto
 > **Tutor Insight**: The beauty of the Dual Formulation is that the training data only enters the calculation as a **dot product**. This is exactly what makes the "Kernel Trick" possible—we don't need to know the coordinates in the high-dimensional space, just how "similar" points are to each other.
 
 ---
-# Support Vector Machines (SVM): From Geometry to Kernels
-
-Support Vector Machines are powerful supervised learning models used for binary classification. They work by finding the "optimal" hyperplane that separates two classes with the maximum possible margin.
-
-## 1. Geometric Intuition and the Hyperplane
-The core goal of an SVM is to find a decision boundary (hyperplane) that separates data points of two classes (e.g., $+1$ and $-1$).
-
-*   **The Hyperplane Equation**: In any $n$-dimensional space, the decision boundary is defined by:
-    $$\vec{w} \cdot \vec{x} + b = 0$$
-*   **Weight Vector ($\vec{w}$)**: This vector is always orthogonal (perpendicular) to the hyperplane and determines its orientation.
-*   **Bias ($b$)**: This scalar determines the offset of the hyperplane from the origin.
-
-
-
-## 2. Margins and Support Vectors
-Not all separating lines are equal. SVM seeks the "Maximum Margin Hyperplane" to ensure better generalization on unseen data.
-
-*   **The Margin ($M$)**: The distance between the decision boundary and the closest data points from either class.
-*   **Support Vectors**: These are the critical data points that lie exactly on the margin boundaries. They are the only points that "support" or define the position of the hyperplane.
-*   **Canonical Constraints**: For mathematical convenience, we scale $\vec{w}$ and $b$ such that for support vectors:
-    *   $\vec{w} \cdot \vec{x}_+ + b = 1$ (Positive support vectors)
-    *   $\vec{w} \cdot \vec{x}_- + b = -1$ (Negative support vectors)
-
-
-
-## 3. Mathematical Optimization (The Width Formula)
-To maximize the margin, we must first define its width mathematically.
-
-*   **Deriving Width**: By projecting the vector difference between a positive and negative support vector onto the unit normal vector $\frac{\vec{w}}{\|\vec{w}\|}$, we find the margin width $M$:
-    $$M = \frac{2}{\|\vec{w}\|}$$
-*   **The Objective**: Maximizing $\frac{2}{\|\vec{w}\|}$ is mathematically equivalent to minimizing $\|\vec{w}\|$.
-*   **Quadratic Programming**: To make the optimization smoother for derivatives, we minimize:
-    $$\min_{\vec{w}, b} \frac{1}{2}\|\vec{w}\|^2$$
-    subject to the constraint: $y_i(\vec{w} \cdot \vec{x}_i + b) \ge 1$ for all $i$.
-
-
-
-## 4. Lagrange Multipliers and the Dual Problem
-When constraints are involved, we use **Lagrange Multipliers** ($\alpha_i$) to solve the optimization.
-
-*   **Lagrangian ($L$)**:
-    $$L = \frac{1}{2}\|\vec{w}\|^2 - \sum \alpha_i [y_i(\vec{w} \cdot \vec{x}_i + b) - 1]$$
-*   **Partial Derivatives**: Setting derivatives to zero reveals two key properties of the optimal solution:
-    1.  $\vec{w} = \sum \alpha_i y_i \vec{x}_i$ (The weights are a linear combination of support vectors).
-    2.  $\sum \alpha_i y_i = 0$.
-*   **The Dual Form**: Plugging these back in gives a formula that depends only on the **dot product** of vectors $(\vec{x}_i \cdot \vec{x}_j)$, which measures similarity.
 
 ## 5. The Kernel Trick (Non-Linear Cases)
 Linear SVMs fail when data is not linearly separable (e.g., the XOR problem).
