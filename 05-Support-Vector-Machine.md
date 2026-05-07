@@ -1,5 +1,3 @@
-
-***
 # Support Vector Machines (SVM): Comprehensive Theory & Derivations
 
 This module details the progression of SVMs from geometric intuition to high-dimensional non-linear classification. It emphasizes the formal mathematical derivations required for a Master’s level understanding of optimization.
@@ -155,8 +153,7 @@ To classify a new, unseen data point $\vec{x}_{new}$, the model simply checks wh
 
 $$f(\vec{x}_{new}) = \text{sign} \left( \sum_{i \in SV} \alpha_i y_i (\vec{x}_i \cdot \vec{x}_{new}) + b \right)$$
 
-> **Academic Note**: Notice that the prediction only requires the **dot product** between the new point and the existing Support Vectors. This is the "gateway" to the **Kernel Trick**, where we can replace $(\vec{x}_i \cdot \vec{x}_{new})$ with a Kernel function $K(\vec{x}_i, \vec{x}_{new})$ to handle non-linear data.
-
+> **Academic Note**: Notice that the prediction only requires the **dot product** between the new point and the existing Support Vectors. This is the "gateway" to the **Kernel Trick**, where we can replace $\(\vec{x}_i \cdot \vec{x}\_{new}\)$ with a Kernel function $K(\vec{x}_i, \vec{x}\_{new}\)$ to handle non-linear data.
 
 AAA
 
