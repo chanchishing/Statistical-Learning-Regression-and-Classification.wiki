@@ -120,7 +120,58 @@ $$\|\vec{w}\|^2 = \vec{w} \cdot \vec{w} = \left( \sum_{i=1}^{n} \alpha_i y_i \ve
 
 > **Tutor Insight**: The appearance of the double sum is the most critical moment in the derivation. It transforms the problem from a search for a hyperplane in coordinate space to a search for **similarities** (dot products) between points. This is what makes the **Kernel Trick** possible in the next stage of the model.
 
+### Step 4: The Solution (Numerical Optimization)
+
+To solve the Dual From in Step 3:
+
+$$\max_{\alpha} \sum_{i=1}^{n} \alpha_i - \frac{1}{2} \sum_{i=1}^{n} \sum_{j=1}^{n} \alpha_i \alpha_j y_i y_j (\vec{x}_i \cdot \vec{x}_j)$$
+
+There is no single "plug-and-play" algebraic formula for the optimal $\alpha$. Because we have $n$ different $\alpha$ variables and strict constraints ( $\alpha_i \ge 0$ and $\sum \alpha_i y_i = 0$ ), we cannot solve it with simple matrix inversion.
+
+#### 1. Quadratic Programming (QP)
+The Dual problem is a **Convex Quadratic Programming** problem. In practice, it is solved using numerical algorithms such as **SMO (Sequential Minimal Optimization)**. 
+
+The algorithm iteratively updates pairs of $\alpha_i$ and $\alpha_j$ to maximize the objective function until it reaches the global maximum. Once the computer finds the optimal $\alpha^*$, we can finally calculate our model parameters.
+
+#### 2. The Optimal Parameters
+Once $\alpha$ is solved, the geometry of our hyperplane is fully defined by the following formulas:
+
+**Optimal Weights ($\vec{w}^*$)**: 
+    
+$$\vec{w}^* = \sum_{i=1}^{n} \alpha_i y_i \vec{x}_i$$
+
+This confirms that the hyperplane is a linear combination of only the Support Vectors (where $\alpha_i > 0$ ).
+
+**Optimal Bias ($b^*$)**: 
+
+Since any Support Vector $k$ must lie exactly on the margin boundary, we solve for $b$ using:
+
+$$b^* = y_k - \vec{w}^* \cdot \vec{x}_k$$
+    
+In practice, this is averaged over all Support Vectors for numerical stability.
+
+#### 3. The Final Prediction Function
+To classify a new, unseen data point $\vec{x}_{new}$, the model simply checks which side of the hyperplane the point falls on:
+
+$$f(\vec{x}_{new}) = \text{sign} \left( \sum_{i \in SV} \alpha_i y_i (\vec{x}_i \cdot \vec{x}_{new}) + b \right)$$
+
+> **Academic Note**: Notice that the prediction only requires the **dot product** between the new point and the existing Support Vectors. This is the "gateway" to the **Kernel Trick**, where we can replace $(\vec{x}_i \cdot \vec{x}_{new})$ with a Kernel function $K(\vec{x}_i, \vec{x}_{new})$ to handle non-linear data.
+
+
 AAA
+
+## 5. Non-Linear Separation and The Kernel Trick
+Linear boundaries fail for problems like **XOR**. We solve this by mapping vectors to a higher-dimensional space where they become linearly separable.
+
+*   **Transformation $T(\vec{x})$**: A mapping from low to high dimension.
+*   **The Kernel Trick**: Calculating high-dimensional dot products $T(\vec{x}_i) \cdot T(\vec{x}_j)$ is computationally expensive. Instead, we use a Kernel Function $K(\vec{x}_i, \vec{x}_j)$ that returns the same result using only the original coordinates.
+*   **Classification of Unknown Vector ($\vec{u}$)**:
+    $$f(\vec{u}) = \sum \alpha_i y_i K(\vec{x}_i, \vec{u}) + b$$
+
+> **Tutor Insight**: The beauty of the Dual Formulation is that the training data only enters the calculation as a **dot product**. This is exactly what makes the "Kernel Trick" possible—we don't need to know the coordinates in the high-dimensional space, just how "similar" points are to each other.
+
+---
+
 
 ## 5. The Kernel Trick & Inference
 When data is not linearly separable, we map $\vec{x}$ to a higher dimension via $T(\vec{x})$.
@@ -134,17 +185,6 @@ When data is not linearly separable, we map $\vec{x}$ to a higher dimension via 
 
 ---
 
-## 5. Non-Linear Separation and The Kernel Trick
-Linear boundaries fail for problems like **XOR**. We solve this by mapping vectors to a higher-dimensional space where they become linearly separable.
-
-*   **Transformation $T(\vec{x})$**: A mapping from low to high dimension.
-*   **The Kernel Trick**: Calculating high-dimensional dot products $T(\vec{x}_i) \cdot T(\vec{x}_j)$ is computationally expensive. Instead, we use a Kernel Function $K(\vec{x}_i, \vec{x}_j)$ that returns the same result using only the original coordinates.
-*   **Classification of Unknown Vector ($\vec{u}$)**:
-    $$f(\vec{u}) = \sum \alpha_i y_i K(\vec{x}_i, \vec{u}) + b$$
-
-> **Tutor Insight**: The beauty of the Dual Formulation is that the training data only enters the calculation as a **dot product**. This is exactly what makes the "Kernel Trick" possible—we don't need to know the coordinates in the high-dimensional space, just how "similar" points are to each other.
-
----
 
 ## 5. The Kernel Trick (Non-Linear Cases)
 Linear SVMs fail when data is not linearly separable (e.g., the XOR problem).
