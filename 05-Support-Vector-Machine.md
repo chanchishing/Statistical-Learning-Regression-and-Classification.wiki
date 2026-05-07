@@ -155,44 +155,17 @@ $$f(\vec{x}_{new}) = \text{sign} \left( \sum_{i \in SV} \alpha_i y_i (\vec{x}_i 
 
 > **Academic Note**: Notice that the prediction only requires the **dot product** between the new point and the existing Support Vectors. This is the "gateway" to the **Kernel Trick**, where we can replace $\(\vec{x}_i \cdot \vec{x}\_{new}\)$ with a Kernel function $K(\vec{x}_i, \vec{x}\_{new}\)$ to handle non-linear data.
 
-AAA
-
 ## 5. Non-Linear Separation and The Kernel Trick
 Linear boundaries fail for problems like **XOR**. We solve this by mapping vectors to a higher-dimensional space where they become linearly separable.
 
 *   **Transformation $T(\vec{x})$**: A mapping from low to high dimension.
 *   **The Kernel Trick**: Calculating high-dimensional dot products $T(\vec{x}_i) \cdot T(\vec{x}_j)$ is computationally expensive. Instead, we use a Kernel Function $K(\vec{x}_i, \vec{x}_j)$ that returns the same result using only the original coordinates.
+
+$$K(\vec{x}_i, \vec{x}_j) = T(\vec{x}_i) \cdot T(\vec{x}_j)$$
+
 *   **Classification of Unknown Vector ($\vec{u}$)**:
-    $$f(\vec{u}) = \sum \alpha_i y_i K(\vec{x}_i, \vec{u}) + b$$
+
+$$f(\vec{u}) = \sum \alpha_i y_i K(\vec{x}_i, \vec{u}) + b$$
 
 > **Tutor Insight**: The beauty of the Dual Formulation is that the training data only enters the calculation as a **dot product**. This is exactly what makes the "Kernel Trick" possible—we don't need to know the coordinates in the high-dimensional space, just how "similar" points are to each other.
-
----
-
-
-## 5. The Kernel Trick & Inference
-When data is not linearly separable, we map $\vec{x}$ to a higher dimension via $T(\vec{x})$.
-
-*   **Kernel Function**: $K(\vec{x}_i, \vec{x}_j) = T(\vec{x}_i) \cdot T(\vec{x}_j)$. This allows us to compute the dot product in high-dimensional space without explicitly calculating $T(\vec{x})$.
-*   **Classification of Unknown Vector ($\vec{u}$)**:
-    Once the optimal $\alpha_i$ are found, we classify a new, unseen vector $\vec{u}$ using:
-    $$f(\vec{u}) = \text{sign} \left( \sum_{i=1}^{n} \alpha_i y_i K(\vec{x}_i, \vec{u}) + b \right)$$
-
-> **Tutor Insight**: In the final decision function, only points with $\alpha_i > 0$ (the Support Vectors) contribute to the sum. All other training points have no influence on the classification of $\vec{u}$.
-
----
-
-
-## 5. The Kernel Trick (Non-Linear Cases)
-Linear SVMs fail when data is not linearly separable (e.g., the XOR problem).
-
-*   **Higher Dimensions**: We can transform data into a higher-dimensional space ($T(\vec{x})$) where a linear split is possible.
-*   **The Trick**: Instead of performing expensive transformations, we use a **Kernel Function** $K(\vec{x}_i, \vec{x}_j)$ that directly calculates the dot product in that high-dimensional space:
-    $$K(\vec{x}_i, \vec{x}_j) = T(\vec{x}_i) \cdot T(\vec{x}_j)$$
-*   **Result**: This allows for complex, curved decision boundaries in the original space without the computational cost of extra dimensions.
-
-
-
-> **Tutor Insight**: In your upcoming Data Science coursework, you will likely encounter the **RBF (Gaussian) Kernel**. Think of it as mapping your data to an infinite-dimensional space to find a perfect split!
-
 
